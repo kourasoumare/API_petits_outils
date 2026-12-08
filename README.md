@@ -11,8 +11,10 @@ Prérequis : Python 3.12 et Git.
 ```bash
 git clone https://github.com/kourasoumare/API_petits_outils.git
 cd API_petits_outils
-python -m venv .venv
+python3 -m venv .venv
 ```
+
+Sous Windows, la commande est `python -m venv .venv` (la commande `python3` n'existe pas toujours).
 
 Activer l'environnement virtuel :
 
@@ -103,7 +105,12 @@ Chaque module est un `APIRouter` branché dans `app/main.py`. Les tests sont dan
 
 ## Contribuer
 
-Le projet suit le **GitHub Flow** :
+Le projet utilise un flux basé sur deux branches, `main` et `develop` :
+
+- `develop` est la branche d'intégration : toutes les PR y sont fusionnées.
+- `main` est la branche stable et livrable : elle est mise à jour par une PR `develop` → `main` à chaque version, avec un tag (`v1.0.0`, `v1.1.0`).
+
+Règles de travail :
 
 1. `main` et `develop` sont protégées : personne ne pousse directement dessus.
 2. Une tâche = une issue = une branche = une pull request.
@@ -125,7 +132,7 @@ git switch -c feat/<numéro-issue>-<nom>
 
 | Membre | Contribution |
 |---|---|
-| Koura | à compléter |
-| Jess | à compléter |
-| Bambi | à compléter |
+| Koura | module texte (`inverser`, `est_palindrome`, `compter_voyelles`), route `/sante`, coordination et revue des PR |
+| Jess | module conversion (`celsius_fahrenheit`, `km_miles`, `euros_devise`), CI |
+| Bambi | module math (`factorielle`, `est_premier`, `pgcd`), route `POST /lot` |
 | Nassira | module validation (`email_valide`, `mdp_robuste`, `code_postal`), README |
