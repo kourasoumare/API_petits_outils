@@ -42,33 +42,42 @@ L'API tourne sur http://localhost:8000. La documentation interactive (toutes les
 
 ## Exemples de requêtes
 
-Toutes les routes sont en `GET` et renvoient un JSON de la forme `{"resultat": ...}`. Une entrée invalide renvoie une erreur `400`.
+Toutes les routes sont en `GET` et renvoient le même format JSON :
+
+```json
+{"resultat": ..., "erreur": null, "version": "1.1.0"}
+```
+
+En cas d'erreur, `resultat` vaut `null` et `erreur` contient le message. Le code HTTP indique le type d'erreur : `400` pour une entrée invalide (y compris un mauvais type, par exemple des lettres à la place d'un nombre), `404` pour une route inconnue.
 
 ```bash
 # État de l'API
 curl http://localhost:8000/sante
-# {"statut": "ok"}
+# {"resultat": {"statut": "ok"}, "erreur": null, "version": "1.1.0"}
 
 # Math
 curl http://localhost:8000/math/factorielle/5
-# {"resultat": 120}
+# {"resultat": 120, "erreur": null, "version": "1.1.0"}
 
 curl http://localhost:8000/math/est_premier/13
-# {"resultat": true}
+# {"resultat": true, "erreur": null, "version": "1.1.0"}
 
 # Validation
 curl http://localhost:8000/validation/email_valide/nassira@hetic.net
-# {"resultat": true}
+# {"resultat": true, "erreur": null, "version": "1.1.0"}
 
 curl "http://localhost:8000/validation/mdp_robuste?mdp=Abcdef1!"
-# {"resultat": true}
+# {"resultat": true, "erreur": null, "version": "1.1.0"}
 
 curl http://localhost:8000/validation/code_postal/75001
-# {"resultat": true}
+# {"resultat": true, "erreur": null, "version": "1.1.0"}
 
-# Erreur : entrée vide ou invalide
+# Erreur : entrée invalide
 curl http://localhost:8000/math/factorielle/-1
-# 400 Bad Request
+# 400 : {"resultat": null, "erreur": "n doit être un entier positif ou nul", "version": "1.1.0"}
+
+curl http://localhost:8000/math/factorielle/abc
+# 400 : {"resultat": null, "erreur": "Entrée invalide.", "version": "1.1.0"}
 ```
 
 Le mot de passe est passé en paramètre (`?mdp=`) et non dans l'adresse, car il peut contenir des caractères comme `/`, `#` ou `?`.
