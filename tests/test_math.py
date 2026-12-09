@@ -23,7 +23,7 @@ def test_factorielle_erreur():
 def test_route_factorielle_normal():
     reponse = client.get("/math/factorielle/5")
     assert reponse.status_code == 200
-    assert reponse.json() == {"resultat": 120}
+    assert reponse.json()["resultat"] == 120
 
 
 def test_route_factorielle_erreur():
@@ -50,7 +50,7 @@ def test_est_premier_erreur():
 def test_route_est_premier_normal():
     reponse = client.get("/math/est_premier/7")
     assert reponse.status_code == 200
-    assert reponse.json() == {"resultat": True}
+    assert reponse.json()["resultat"] is True
 
 
 def test_route_est_premier_erreur():
@@ -74,7 +74,7 @@ def test_pgcd_erreur():
 def test_route_pgcd_normal():
     reponse = client.get("/math/pgcd/6/9")
     assert reponse.status_code == 200
-    assert reponse.json() == {"resultat": 3}
+    assert reponse.json()["resultat"] == 3
 
 
 def test_route_pgcd_erreur():

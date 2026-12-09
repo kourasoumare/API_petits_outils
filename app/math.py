@@ -1,5 +1,7 @@
 from fastapi import APIRouter, HTTPException
 
+from app.erreurs import reponse
+
 router = APIRouter(prefix="/math", tags=["math"])
 
 
@@ -14,9 +16,9 @@ def factorielle(n: int) -> int:
 
 
 @router.get("/factorielle/{n}")
-def route_factorielle(n: int):
+def route_factorielle(n: int) -> dict:
     try:
-        return {"resultat": factorielle(n)}
+        return reponse(factorielle(n))
     except ValueError as erreur:
         raise HTTPException(status_code=400, detail=str(erreur))
 
@@ -34,9 +36,9 @@ def est_premier(n: int) -> bool:
 
 
 @router.get("/est_premier/{n}")
-def route_est_premier(n: int) -> dict[str, bool]:
+def route_est_premier(n: int) -> dict:
     try:
-        return {"resultat": est_premier(n)}
+        return reponse(est_premier(n))
     except ValueError as erreur:
         raise HTTPException(status_code=400, detail=str(erreur))
 
@@ -51,8 +53,8 @@ def pgcd(a: int, b: int) -> int:
 
 
 @router.get("/pgcd/{a}/{b}")
-def route_pgcd(a: int, b: int) -> dict[str, int]:
+def route_pgcd(a: int, b: int) -> dict:
     try:
-        return {"resultat": pgcd(a, b)}
+        return reponse(pgcd(a, b))
     except ValueError as erreur:
         raise HTTPException(status_code=400, detail=str(erreur))
