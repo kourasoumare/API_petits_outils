@@ -2,7 +2,7 @@ import pytest
 from fastapi.testclient import TestClient
 
 from app.main import app
-from app.math import est_premier, factorielle, pgcd
+from app.math import est_premier, factorielle, pgcd, ppcm
 
 client = TestClient(app)
 
@@ -79,4 +79,28 @@ def test_route_pgcd_normal():
 
 def test_route_pgcd_erreur():
     reponse = client.get("/math/pgcd/0/5")
+    assert reponse.status_code == 400
+
+
+def test_ppcm_normal():
+    assert ppcm(4, 6) == 12
+
+
+def test_ppcm_limite():
+    assert ppcm(1, 7) == 7
+
+
+def test_ppcm_erreur():
+    with pytest.raises(ValueError):
+        ppcm(0, 5)
+
+
+def test_route_ppcm_normal():
+    reponse = client.get("/math/ppcm/4/6")
+    assert reponse.status_code == 200
+    assert reponse.json()["resultat"] == 12
+
+
+def test_route_ppcm_erreur():
+    reponse = client.get("/math/ppcm/0/5")
     assert reponse.status_code == 400
