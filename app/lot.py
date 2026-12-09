@@ -2,6 +2,7 @@ from fastapi import APIRouter, HTTPException
 from pydantic import BaseModel
 
 from app.conversion import celsius_fahrenheit
+from app.erreurs import reponse
 from app.math import factorielle
 from app.texte import inverser
 from app.validation import email_valide
@@ -42,4 +43,4 @@ def route_lot(requete: RequeteLot):
             status_code=400, detail=f"Opération inconnue : {requete.operation}"
         )
     reponses = traiter_lot(requete.operation, requete.valeurs)
-    return {"resultat": reponses, "erreur": None, "version": "1.1.0"}
+    return reponse(reponses)

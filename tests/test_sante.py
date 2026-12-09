@@ -10,7 +10,10 @@ def test_sante_renvoie_code_200():
     assert reponse.status_code == 200
 
 
-def test_sante_renvoie_statut_ok():
+def test_sante_renvoie_le_format_commun():
     reponse = client.get("/sante")
-    assert reponse.json() == {"statut": "ok"}
- 
+    assert reponse.json() == {
+        "resultat": {"statut": "ok"},
+        "erreur": None,
+        "version": "1.1.0",
+    }

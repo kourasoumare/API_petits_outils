@@ -26,4 +26,4 @@ def test_lot_avec_une_valeur_invalide_ne_fait_pas_echouer_le_lot():
 def test_lot_avec_une_operation_inconnue_renvoie_400():
     reponse = client.post("/lot", json={"operation": "truc", "valeurs": [1, 2]})
     assert reponse.status_code == 400
-    assert "truc" in reponse.json()["detail"]
+    assert "truc" in reponse.json()["erreur"]
