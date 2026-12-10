@@ -7,6 +7,7 @@ router = APIRouter(prefix="/conversion", tags=["conversion"])
 ZERO_ABSOLU = -273.15
 KM_EN_MILES = 0.621371
 TAUX_EURO = {"USD": 1.08, "GBP": 0.85, "JPY": 162.0, "CHF": 0.94}
+KG_EN_LIVRES = 2.20462
 
 
 # Fonctions
@@ -36,6 +37,13 @@ def euros_devise(montant: float, devise: str) -> float:
     return round(montant * TAUX_EURO[devise], 2)
 
 
+def kg_livres(kg: float) -> float:
+    """Convertit des kilogrammes en livres. Lève une erreur si la masse est négative."""
+    if kg < 0:
+        raise ValueError("La masse ne peut pas être négative.")
+    return kg * KG_EN_LIVRES
+
+
 # Routes
 
 
@@ -62,5 +70,14 @@ def route_euros_devise(montant: float, devise: str) -> dict:
     """Convertit le montant reçu dans l'adresse (?montant=...&devise=...)."""
     try:
         return reponse(euros_devise(montant, devise))
+    except ValueError as erreur:
+        raise HTTPException(status_code=400, detail=str(erreur)) from erreur
+
+
+@router.get("/kg_livres")
+def route_kg_livres(kg: float) -> dict:
+    """Convertit la masse reçue dans l'adresse (?kg=...)."""
+    try:
+        return reponse(kg_livres(kg))
     except ValueError as erreur:
         raise HTTPException(status_code=400, detail=str(erreur)) from erreur
