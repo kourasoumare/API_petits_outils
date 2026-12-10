@@ -118,6 +118,9 @@ curl "http://localhost:8000/validation/mdp_robuste?mdp=Abcdef1!"
 
 curl http://localhost:8000/validation/code_postal/75001
 # {"resultat": true, "erreur": null, "version": "1.1.0"}
+
+curl http://localhost:8000/validation/telephone_valide/0612345678
+# {"resultat": true, "erreur": null, "version": "1.1.0"}
 ```
 
 Le mot de passe est passé en paramètre (`?mdp=`) et non dans l'adresse, car il peut contenir des caractères comme `/`, `#` ou `?`.
@@ -191,7 +194,7 @@ ruff format .
 | math | `factorielle`, `est_premier`, `pgcd`, `ppcm` | `app/math.py` |
 | texte | `inverser`, `est_palindrome`, `compter_voyelles`, `compter_mots` | `app/texte.py` |
 | conversion | `celsius_fahrenheit`, `km_miles`, `euros_devise`, `kg_livres` | `app/conversion.py` |
-| validation | `email_valide`, `mdp_robuste`, `code_postal` | `app/validation.py` |
+| validation | `email_valide`, `mdp_robuste`, `code_postal`, `telephone_valide` | `app/validation.py` |
 | lot | `POST /lot` (une opération par module) | `app/lot.py` |
 
 Chaque module est un `APIRouter` branché dans `app/main.py`. Le format de réponse commun et la gestion des erreurs sont centralisés dans `app/erreurs.py`. Les tests sont dans `tests/`, un fichier par module.
@@ -228,4 +231,4 @@ git switch -c feat/<numéro-issue>-<nom>
 | Koura | module texte (`inverser`, `est_palindrome`, `compter_voyelles`, `compter_mots`), route `/sante`, format de réponse commun (`app/erreurs.py`), coordination et revue des PR, versions et releases |
 | Jess | module conversion (`celsius_fahrenheit`, `km_miles`, `euros_devise`, `kg_livres`), CI |
 | Bambi | module math (`factorielle`, `est_premier`, `pgcd`, `ppcm`), route `POST /lot` |
-| Nassira | module validation (`email_valide`, `mdp_robuste`, `code_postal`), README |
+| Nassira | module validation (`email_valide`, `mdp_robuste`, `code_postal`, `telephone_valide`), README |
