@@ -3,7 +3,7 @@ from fastapi.testclient import TestClient
 
 from app.erreurs import VERSION
 from app.main import app
-from app.texte import compter_voyelles, est_palindrome, inverser
+from app.texte import compter_mots, compter_voyelles, est_palindrome, inverser
 
 client = TestClient(app)
 
@@ -154,5 +154,47 @@ def test_route_compter_voyelles_renvoie_le_resultat():
 
 def test_route_compter_voyelles_texte_vide_renvoie_400():
     reponse = client.get("/texte/compter_voyelles", params={"texte": ""})
+    assert reponse.status_code == 400
+    assert reponse.json()["resultat"] is None
+
+
+# --- Tests de la fonction compter_mots ---
+
+
+def test_compter_mots_cas_normal():
+    assert compter_mots("bonjour tout le monde") == 4
+
+
+def test_compter_mots_cas_limite_un_seul_mot():
+    assert compter_mots("bonjour") == 1
+
+
+def test_compter_mots_cas_limite_espaces_multiples():
+    assert compter_mots("  bonjour    tout   le monde  ") == 4
+
+
+def test_compter_mots_cas_erreur_texte_vide():
+    with pytest.raises(ValueError):
+        compter_mots("   ")
+
+
+def test_compter_mots_cas_erreur_pas_une_chaine():
+    with pytest.raises(TypeError):
+        compter_mots(None)
+
+
+# --- Tests de la route /texte/compter_mots ---
+
+
+def test_route_compter_mots_renvoie_le_resultat():
+    reponse = client.get(
+        "/texte/compter_mots", params={"texte": "bonjour tout le monde"}
+    )
+    assert reponse.status_code == 200
+    assert reponse.json()["resultat"] == 4
+
+
+def test_route_compter_mots_texte_vide_renvoie_400():
+    reponse = client.get("/texte/compter_mots", params={"texte": ""})
     assert reponse.status_code == 400
     assert reponse.json()["resultat"] is None

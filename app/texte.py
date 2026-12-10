@@ -39,6 +39,15 @@ def compter_voyelles(mot: str) -> int:
     return sum(1 for lettre in mot.lower() if lettre in VOYELLES)
 
 
+def compter_mots(texte: str) -> int:
+    """Renvoie le nombre de mots du texte (séparés par des espaces)."""
+    if not isinstance(texte, str):
+        raise TypeError("Le texte doit être une chaîne de caractères.")
+    elif texte.strip() == "":
+        raise ValueError("Le texte ne peut pas être vide.")
+    return len(texte.split())
+
+
 # --- Routes ---
 
 
@@ -65,5 +74,14 @@ def route_compter_voyelles(texte: str) -> dict:
     """Compte les voyelles du texte reçu dans l'adresse (?texte=...)."""
     try:
         return reponse(compter_voyelles(texte))
+    except ValueError as erreur:
+        raise HTTPException(status_code=400, detail=str(erreur)) from erreur
+
+
+@router.get("/compter_mots")
+def route_compter_mots(texte: str) -> dict:
+    """Compte les mots du texte reçu dans l'adresse (?texte=...)."""
+    try:
+        return reponse(compter_mots(texte))
     except ValueError as erreur:
         raise HTTPException(status_code=400, detail=str(erreur)) from erreur
