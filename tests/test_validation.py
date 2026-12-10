@@ -2,7 +2,7 @@ import pytest
 from fastapi.testclient import TestClient
 
 from app.main import app
-from app.validation import code_postal, email_valide, mdp_robuste
+from app.validation import code_postal, email_valide, mdp_robuste, telephone_valide
 
 client = TestClient(app)
 
@@ -73,6 +73,29 @@ def test_code_postal_erreur_espaces():
         code_postal("   ")
 
 
+# --- telephone_valide (#28) ---
+
+
+def test_telephone_valide_normal():
+    assert telephone_valide("0612345678") is True
+    assert telephone_valide("06 12 34 56 78") is True
+    assert telephone_valide("+33 6 12 34 56 78") is True
+
+
+def test_telephone_valide_limite():
+    assert telephone_valide("061234567") is False  # 9 chiffres
+    assert telephone_valide("06123456789") is False  # 11 chiffres
+    assert telephone_valide("0012345678") is False  # commence par 00
+    assert telephone_valide("06abcdefgh") is False  # des lettres
+
+
+def test_telephone_valide_erreur():
+    with pytest.raises(ValueError):
+        telephone_valide("")
+    with pytest.raises(ValueError):
+        telephone_valide("   ")
+
+
 # --- routes ---
 
 
@@ -116,6 +139,25 @@ def test_route_code_postal_normal():
 
 def test_route_code_postal_vide():
     r = client.get("/validation/code_postal/%20")
+    assert r.status_code == 400
+    assert r.json()["resultat"] is None
+    assert r.json()["erreur"] is not None
+
+
+def test_route_telephone_valide_normal():
+    r = client.get("/validation/telephone_valide/0612345678")
+    assert r.status_code == 200
+    assert r.json()["resultat"] is True
+
+
+def test_route_telephone_valide_international():
+    r = client.get("/validation/telephone_valide/%2B33612345678")
+    assert r.status_code == 200
+    assert r.json()["resultat"] is True
+
+
+def test_route_telephone_valide_vide():
+    r = client.get("/validation/telephone_valide/%20")
     assert r.status_code == 400
     assert r.json()["resultat"] is None
     assert r.json()["erreur"] is not None
