@@ -58,3 +58,16 @@ def route_pgcd(a: int, b: int) -> dict:
         return reponse(pgcd(a, b))
     except ValueError as erreur:
         raise HTTPException(status_code=400, detail=str(erreur))
+
+
+def ppcm(a: int, b: int) -> int:
+    """Renvoie le plus petit commun multiple de a et b, en levant ValueError (via pgcd) si a ou b n'est pas un entier strictement positif."""
+    return a * b // pgcd(a, b)
+
+
+@router.get("/ppcm/{a}/{b}")
+def route_ppcm(a: int, b: int) -> dict:
+    try:
+        return reponse(ppcm(a, b))
+    except ValueError as erreur:
+        raise HTTPException(status_code=400, detail=str(erreur))
