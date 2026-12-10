@@ -1,13 +1,14 @@
 import pytest
 from fastapi.testclient import TestClient
 
+from app.erreurs import VERSION
 from app.main import app
-from app.texte import est_palindrome, inverser
+from app.texte import compter_voyelles, est_palindrome, inverser
 
 client = TestClient(app)
 
 
-#  Tests de la fonction inverser ---
+# --- Tests de la fonction inverser ---
 
 
 def test_inverser_cas_normal():
@@ -33,21 +34,23 @@ def test_inverser_cas_erreur_pas_une_chaine():
         inverser(None)
 
 
-#  Tests de la route /texte/inverser
+# --- Tests de la route /texte/inverser ---
 
 
-def test_route_inverser_renvoie_le_resultat():
+def test_route_inverser_renvoie_le_format_commun():
     reponse = client.get("/texte/inverser", params={"texte": "bonjour"})
     assert reponse.status_code == 200
-    assert reponse.json() == {"resultat": "ruojnob"}
+    assert reponse.json() == {"resultat": "ruojnob", "erreur": None, "version": VERSION}
 
 
 def test_route_inverser_texte_vide_renvoie_400():
     reponse = client.get("/texte/inverser", params={"texte": ""})
     assert reponse.status_code == 400
+    assert reponse.json()["resultat"] is None
+    assert reponse.json()["erreur"] == "Le mot ne peut pas être vide."
 
 
-#  Tests de la fonction est_palindrome
+# --- Tests de la fonction est_palindrome ---
 
 
 def test_est_palindrome_cas_normal_vrai():
@@ -85,21 +88,71 @@ def test_est_palindrome_cas_erreur_pas_une_chaine():
         est_palindrome(None)
 
 
-#  Tests de la route /texte/est_palindrome
+# --- Tests de la route /texte/est_palindrome ---
 
 
 def test_route_est_palindrome_renvoie_vrai():
     reponse = client.get("/texte/est_palindrome", params={"texte": "kayak"})
     assert reponse.status_code == 200
-    assert reponse.json() == {"resultat": True}
+    assert reponse.json()["resultat"] is True
 
 
 def test_route_est_palindrome_renvoie_faux():
     reponse = client.get("/texte/est_palindrome", params={"texte": "bonjour"})
     assert reponse.status_code == 200
-    assert reponse.json() == {"resultat": False}
+    assert reponse.json()["resultat"] is False
 
 
 def test_route_est_palindrome_texte_vide_renvoie_400():
     reponse = client.get("/texte/est_palindrome", params={"texte": ""})
     assert reponse.status_code == 400
+    assert reponse.json()["resultat"] is None
+
+
+# --- Tests de la fonction compter_voyelles ---
+
+
+def test_compter_voyelles_cas_normal():
+    assert compter_voyelles("bonjour") == 3
+
+
+def test_compter_voyelles_cas_limite_majuscules():
+    assert compter_voyelles("BONJOUR") == 3
+
+
+def test_compter_voyelles_cas_limite_accents():
+    assert compter_voyelles("été") == 2
+
+
+def test_compter_voyelles_cas_limite_aucune_voyelle():
+    assert compter_voyelles("bcdfg") == 0
+
+
+def test_compter_voyelles_cas_erreur_texte_vide():
+    with pytest.raises(ValueError):
+        compter_voyelles("")
+
+
+def test_compter_voyelles_cas_erreur_uniquement_des_espaces():
+    with pytest.raises(ValueError):
+        compter_voyelles("   ")
+
+
+def test_compter_voyelles_cas_erreur_pas_une_chaine():
+    with pytest.raises(TypeError):
+        compter_voyelles(None)
+
+
+# --- Tests de la route /texte/compter_voyelles ---
+
+
+def test_route_compter_voyelles_renvoie_le_resultat():
+    reponse = client.get("/texte/compter_voyelles", params={"texte": "bonjour"})
+    assert reponse.status_code == 200
+    assert reponse.json()["resultat"] == 3
+
+
+def test_route_compter_voyelles_texte_vide_renvoie_400():
+    reponse = client.get("/texte/compter_voyelles", params={"texte": ""})
+    assert reponse.status_code == 400
+    assert reponse.json()["resultat"] is None

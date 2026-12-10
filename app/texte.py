@@ -1,5 +1,7 @@
 from fastapi import APIRouter, HTTPException
 
+from app.erreurs import reponse
+
 router = APIRouter(prefix="/texte", tags=["texte"])
 
 VOYELLES = "aeiouyàâäéèêëîïôöùûüÿ"
@@ -41,27 +43,27 @@ def compter_voyelles(mot: str) -> int:
 
 
 @router.get("/inverser")
-def route_inverser(texte: str) -> dict[str, str]:
+def route_inverser(texte: str) -> dict:
     """Inverse le texte reçu dans l'adresse (?texte=...)."""
     try:
-        return {"resultat": inverser(texte)}
+        return reponse(inverser(texte))
     except ValueError as erreur:
         raise HTTPException(status_code=400, detail=str(erreur)) from erreur
 
 
 @router.get("/est_palindrome")
-def route_est_palindrome(texte: str) -> dict[str, bool]:
+def route_est_palindrome(texte: str) -> dict:
     """Indique si le texte reçu dans l'adresse (?texte=...) est un palindrome."""
     try:
-        return {"resultat": est_palindrome(texte)}
+        return reponse(est_palindrome(texte))
     except ValueError as erreur:
         raise HTTPException(status_code=400, detail=str(erreur)) from erreur
 
 
 @router.get("/compter_voyelles")
-def route_compter_voyelles(texte: str) -> dict[str, int]:
+def route_compter_voyelles(texte: str) -> dict:
     """Compte les voyelles du texte reçu dans l'adresse (?texte=...)."""
     try:
-        return {"resultat": compter_voyelles(texte)}
+        return reponse(compter_voyelles(texte))
     except ValueError as erreur:
         raise HTTPException(status_code=400, detail=str(erreur)) from erreur
