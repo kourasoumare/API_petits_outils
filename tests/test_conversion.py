@@ -76,3 +76,22 @@ def test_format_commun_erreur():
     assert r.status_code == 400
     assert corps["resultat"] is None
     assert corps["erreur"] == "La distance ne peut pas être négative."
+
+
+def test_kg_livres_normal():
+    r = client.get("/conversion/kg_livres", params={"kg": 10})
+    assert r.status_code == 200
+    assert r.json()["resultat"] == pytest.approx(22.0462)
+
+
+def test_kg_livres_limite():
+    r = client.get("/conversion/kg_livres", params={"kg": 0})
+    assert r.status_code == 200
+    assert r.json()["resultat"] == 0
+
+
+def test_kg_livres_erreur():
+    r = client.get("/conversion/kg_livres", params={"kg": -1})
+    assert r.status_code == 400
+    assert r.json()["resultat"] is None
+    assert r.json()["erreur"] == "La masse ne peut pas être négative."
