@@ -37,6 +37,7 @@ def test_mdp_robuste_normal():
 def test_mdp_robuste_limite():
     assert mdp_robuste("Abcde1!") is False  # 7 caractères
     assert mdp_robuste("abcdefg1!") is False  # pas de majuscule
+    assert mdp_robuste("ABCDEFG1!") is False  # pas de minuscule
     assert mdp_robuste("Abcdefgh!") is False  # pas de chiffre
     assert mdp_robuste("Abcdefg12") is False  # pas de spécial
 
