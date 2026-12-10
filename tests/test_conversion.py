@@ -61,3 +61,18 @@ def test_euros_devise_erreur():
 def test_euros_devise_montant_negatif():
     r = client.get("/conversion/euros_devise", params={"montant": -10, "devise": "USD"})
     assert r.status_code == 400
+
+
+def test_format_commun_succes():
+    r = client.get("/conversion/km_miles", params={"km": 10})
+    corps = r.json()
+    assert corps["erreur"] is None
+    assert "version" in corps
+
+
+def test_format_commun_erreur():
+    r = client.get("/conversion/km_miles", params={"km": -5})
+    corps = r.json()
+    assert r.status_code == 400
+    assert corps["resultat"] is None
+    assert corps["erreur"] == "La distance ne peut pas être négative."
