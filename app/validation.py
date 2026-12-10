@@ -57,7 +57,7 @@ def route_email_valide(valeur: str) -> dict:
     try:
         return reponse(email_valide(valeur))
     except ValueError as erreur:
-        raise HTTPException(status_code=400, detail=str(erreur))
+        raise HTTPException(status_code=400, detail=str(erreur)) from erreur
 
 
 @router.get("/mdp_robuste")
@@ -65,7 +65,7 @@ def route_mdp_robuste(mdp: str) -> dict:
     try:
         return reponse(mdp_robuste(mdp))
     except ValueError as erreur:
-        raise HTTPException(status_code=400, detail=str(erreur))
+        raise HTTPException(status_code=400, detail=str(erreur)) from erreur
 
 
 @router.get("/code_postal/{valeur}")
@@ -73,4 +73,4 @@ def route_code_postal(valeur: str) -> dict:
     try:
         return reponse(code_postal(valeur))
     except ValueError as erreur:
-        raise HTTPException(status_code=400, detail=str(erreur))
+        raise HTTPException(status_code=400, detail=str(erreur)) from erreur

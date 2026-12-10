@@ -23,6 +23,8 @@ def test_email_valide_limite():
 def test_email_valide_erreur():
     with pytest.raises(ValueError):
         email_valide("")
+    with pytest.raises(ValueError):
+        email_valide("   ")
 
 
 # --- mdp_robuste (#11) ---
@@ -42,6 +44,8 @@ def test_mdp_robuste_limite():
 def test_mdp_robuste_erreur():
     with pytest.raises(ValueError):
         mdp_robuste("")
+    with pytest.raises(ValueError):
+        mdp_robuste("   ")
 
 
 # --- code_postal (#12) ---
@@ -58,7 +62,12 @@ def test_code_postal_limite():
     assert code_postal("00123") is False
 
 
-def test_code_postal_erreur():
+def test_code_postal_erreur_vide():
+    with pytest.raises(ValueError):
+        code_postal("")
+
+
+def test_code_postal_erreur_espaces():
     with pytest.raises(ValueError):
         code_postal("   ")
 
@@ -75,6 +84,8 @@ def test_route_email_valide_normal():
 def test_route_email_valide_vide():
     r = client.get("/validation/email_valide/%20")
     assert r.status_code == 400
+    assert r.json()["resultat"] is None
+    assert r.json()["erreur"] is not None
 
 
 def test_route_mdp_robuste_normal():
@@ -92,6 +103,8 @@ def test_route_mdp_robuste_avec_slash():
 def test_route_mdp_robuste_vide():
     r = client.get("/validation/mdp_robuste", params={"mdp": ""})
     assert r.status_code == 400
+    assert r.json()["resultat"] is None
+    assert r.json()["erreur"] is not None
 
 
 def test_route_code_postal_normal():
@@ -103,3 +116,5 @@ def test_route_code_postal_normal():
 def test_route_code_postal_vide():
     r = client.get("/validation/code_postal/%20")
     assert r.status_code == 400
+    assert r.json()["resultat"] is None
+    assert r.json()["erreur"] is not None
