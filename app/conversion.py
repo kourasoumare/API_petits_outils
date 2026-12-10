@@ -1,5 +1,7 @@
 from fastapi import APIRouter, HTTPException
 
+from app.erreurs import reponse
+
 router = APIRouter(prefix="/conversion", tags=["conversion"])
 
 ZERO_ABSOLU = -273.15
@@ -38,27 +40,27 @@ def euros_devise(montant: float, devise: str) -> float:
 
 
 @router.get("/celsius_fahrenheit")
-def route_celsius_fahrenheit(celsius: float) -> dict[str, float]:
+def route_celsius_fahrenheit(celsius: float) -> dict:
     """Convertit la température reçue dans l'adresse (?celsius=...)."""
     try:
-        return {"resultat": celsius_fahrenheit(celsius)}
+        return reponse(celsius_fahrenheit(celsius))
     except ValueError as erreur:
         raise HTTPException(status_code=400, detail=str(erreur)) from erreur
 
 
 @router.get("/km_miles")
-def route_km_miles(km: float) -> dict[str, float]:
+def route_km_miles(km: float) -> dict:
     """Convertit la distance reçue dans l'adresse (?km=...)."""
     try:
-        return {"resultat": km_miles(km)}
+        return reponse(km_miles(km))
     except ValueError as erreur:
         raise HTTPException(status_code=400, detail=str(erreur)) from erreur
 
 
 @router.get("/euros_devise")
-def route_euros_devise(montant: float, devise: str) -> dict[str, float]:
+def route_euros_devise(montant: float, devise: str) -> dict:
     """Convertit le montant reçu dans l'adresse (?montant=...&devise=...)."""
     try:
-        return {"resultat": euros_devise(montant, devise)}
+        return reponse(euros_devise(montant, devise))
     except ValueError as erreur:
         raise HTTPException(status_code=400, detail=str(erreur)) from erreur
